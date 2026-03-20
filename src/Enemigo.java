@@ -26,7 +26,7 @@ public class Enemigo extends Personaje {
                 Heroe objetivo = heroes.get(indice);
 
             // IA para que el enemigo se acerque a veces al personaje
-                if (Math.random() < 0.7) {
+                if (Math.random() < 0.9) {
 
                     if (x < objetivo.x) {
                         x++;

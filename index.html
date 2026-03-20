@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RogueLike Simple</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="game-wrap">
+    <h1>RogueLike</h1>
+    <p class="help">Conejito (heroes) vs Dinosaurios (enemigos)</p>
+    <div id="board" class="board"></div>
+    <div class="controls">
+      <button id="btnStartMusic">Musica ON</button>
+      <button id="btnStopMusic">Musica OFF</button>
+      <button id="btnVelocidad">Velocidad: Normal</button>
+    </div>
+    <p id="status" class="status"></p>
+    <div id="resultBox" class="result-box hidden">
+      <p id="resultMessage">HAN GANADO LOS HEROES</p>
+      <button id="btnRestart">Repetir (y volver a jugar)</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

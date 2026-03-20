@@ -21,7 +21,7 @@ public class App {
         Pocion pocion = new Pocion(3, 3, 20);
 
         heroes.add(new Heroe(5, 5, 100));
-        heroes.add(new Heroe(5, 5, 100));
+        heroes.add(new Heroe(6, 5, 100));
         heroes.add(new Heroe(8, 3, 100));
 
         enemigos.add(new Enemigo(10, 5, 180));
@@ -37,7 +37,7 @@ public class App {
 
             // MOVER ENEMIGOS
             for (Enemigo e : enemigos) {
-                e.moverHaciaHeroe(HEIGHT, WIDTH, heroes);
+                e.moverHaciaHeroe(WIDTH, HEIGHT, heroes);
             }
 
             // COMBATE (CASILLAS PROXIMAS)
@@ -75,6 +75,8 @@ public class App {
             for (Heroe h : heroes) {
                 if (h.x == pocion.x && h.y == pocion.y) {
                     pocion.curar(h);
+                    pocion.x = -1;
+                    pocion.y = -1;
                 }
             }
 
@@ -87,14 +89,18 @@ public class App {
 
             // COLOCAR PERSONAJES
             for (Heroe h : heroes) {
+                if (mapa[h.y][h.x] == '.')
                 mapa[h.y][h.x] = 'H';
             }
 
             for (Enemigo e : enemigos) {
-                mapa[e.y][e.x] = 'E';
+                if (mapa[e.y][e.x] == '.'){
+                    mapa[e.y][e.x] = 'E';
             }
+        }
 
-            mapa[pocion.y][pocion.x] = '+';
+            if (pocion.x >= 0)
+                mapa[pocion.y][pocion.x] = '+';
 
             // DIBUJAR MAPA
             for (int i = 0; i < HEIGHT; i++) {
